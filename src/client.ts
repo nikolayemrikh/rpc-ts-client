@@ -4,7 +4,7 @@ export interface IMethods {
   [key: string]: TMethod | IMethods
 }
 
-export const createRpcClient = <T extends object>(baseUrl: string): T => {
+export const createRpcClient = <T extends object>(baseUrl: string, requestParams?: RequestInit): T => {
   const createHandler = (path: string[] = []): ProxyHandler<IMethods> => ({
     get: (_target, prop, receiver) => {
       console.log('get', prop, receiver);
@@ -18,6 +18,7 @@ export const createRpcClient = <T extends object>(baseUrl: string): T => {
     },
     apply: async (_target, _thisArg, args) => {
       const res = await fetch(`${baseUrl}/call`, {
+        ...requestParams,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
