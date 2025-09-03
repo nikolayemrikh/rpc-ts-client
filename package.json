@@ -1,6 +1,6 @@
 {
   "name": "@nikolayemrikh/rpc-ts-client",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "RPC TypeScript client for frontend applications",
   "type": "module",
   "files": [
