@@ -142,6 +142,15 @@ describe('createRpcClient', () => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    test('inspecting it the way loggers and error reporters do does not call the server', () => {
+      const rpc = createRpcClient<TTestMethods>(BASE_URL);
+
+      expect(`${rpc.room}`).toBeTypeOf('string');
+      expect(JSON.stringify({ client: rpc.room })).toBeTypeOf('string');
+      expect(Reflect.get(rpc.room, '__isVue')).toBeUndefined();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     test('returning it from an async function does not call the server', async () => {
       const makeClient = async () => createRpcClient<TTestMethods>(BASE_URL);
 

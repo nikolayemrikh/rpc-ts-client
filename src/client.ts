@@ -15,7 +15,17 @@ export class RpcError extends Error {
   }
 }
 
-const NOT_A_METHOD = new Set(['then', 'catch', 'finally', 'toJSON']);
+const NOT_A_METHOD = new Set([
+  'then',
+  'catch',
+  'finally',
+  'toJSON',
+  'valueOf',
+  'constructor',
+  '$$typeof',
+  '__isVue',
+  '_isVue',
+]);
 
 const readJson = async (response: Response): Promise<unknown> => {
   try {
@@ -53,6 +63,7 @@ export const createRpcClient = <T extends object>(baseUrl: string, requestParams
   const createProxy = (path: string[]): unknown =>
     new Proxy(() => undefined, {
       get: (_target, prop) => {
+        if (prop === 'toString') return () => `RpcClient(${path.join('.')})`;
         if (typeof prop !== 'string' || NOT_A_METHOD.has(prop)) return undefined;
         return createProxy([...path, prop]);
       },
